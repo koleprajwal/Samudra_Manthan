@@ -27,18 +27,59 @@
   /* ---- NAV ---- */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 18px 6%; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6%; display: flex; align-items: center; justify-content: space-between;
     background: rgba(7,13,26,0.85); backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
   }
+
+  /* ---- LOGO (Startup Style) ---- */
   .nav-logo {
-    font-size: 1.2rem; font-weight: 800;
-    background: linear-gradient(90deg, #3b82f6, #0ea5e9);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
   }
-  .nav-logo img {
-  height: 55px;
-}
+  .nav-logo-img-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.2);
+    flex-shrink: 0;
+  }
+  .nav-logo-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .nav-logo-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #3b82f6, #0ea5e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+  }
+  .nav-logo-tagline {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover { color: #fff; }
@@ -61,7 +102,7 @@
 
   /* Mobile menu */
   .mobile-menu {
-    display: none; position: fixed; top: 61px; left: 0; right: 0; z-index: 99;
+    display: none; position: fixed; top: 81px; left: 0; right: 0; z-index: 99;
     background: rgba(7,13,26,0.97); backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     padding: 20px 6%; flex-direction: column; gap: 4px;
@@ -190,13 +231,8 @@
   .impact-card ul li { font-size: 0.85rem; color: var(--muted); padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; }
   .impact-card ul li::before { content: '✦'; color: #3b82f6; font-size: 0.6rem; margin-top: 4px; flex-shrink: 0; }
 
-  /* ---- TEAM ---- */
   #team { background: var(--dark); }
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 per row on desktop */
-    gap: 20px;
-  }
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .team-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px 24px 28px; text-align: center; transition: 0.3s; position: relative; overflow: hidden; }
   .team-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #2563eb, #0ea5e9); opacity: 0; transition: opacity 0.3s; }
   .team-card:hover::after { opacity: 1; }
@@ -204,21 +240,9 @@
   .team-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; color: #fff; margin: 0 auto 18px; border: 2px solid rgba(59,130,246,0.35); box-shadow: 0 4px 20px rgba(37,99,235,0.3); letter-spacing: -1px; }
   .team-name { font-size: 1rem; font-weight: 700; color: #e2eaf5; margin-bottom: 7px; letter-spacing: -0.3px; }
   .team-role { font-size: 0.75rem; color: #3b82f6; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
-  .team-email {
-    font-size: 0.78rem;
-    margin-top: 8px;
-    display: inline-block;
-    white-space: nowrap; /* prevent line break */
-  }
-  .team-email a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .team-email a:hover {
-    color: #60a5fa;
-    text-decoration: underline;
-  }
+  .team-email { font-size: 0.78rem; margin-top: 8px; display: inline-block; white-space: nowrap; }
+  .team-email a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .team-email a:hover { color: #60a5fa; text-decoration: underline; }
 
   #vision { text-align: center; padding: 120px 6%; background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(37,99,235,0.15) 0%, transparent 70%), var(--dark); }
   #vision .section-label { justify-content: center; display: flex; }
@@ -239,7 +263,7 @@
   .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
 
   @media(max-width: 768px) {
-    nav { padding: 16px 5%; }
+    nav { padding: 12px 5%; }
     .nav-links { display: none; }
     .hamburger { display: flex; }
     .hero-visual { display: none; }
@@ -248,34 +272,28 @@
     .hero-stats { gap: 28px; }
     .contact-box { padding: 28px 22px; }
     footer { flex-direction: column; gap: 12px; text-align: center; }
-
-    /* 1 member per row on mobile */
     .team-grid { grid-template-columns: repeat(1, 1fr); }
-
-    /* allow email to wrap on very small screens gracefully */
     .team-email { white-space: normal; font-size: 0.75rem; }
-
-    /* Stack all grids to 1 col on mobile */
-    .problem-grid,
-    .solution-grid,
-    .market-grid,
-    .impact-grid { grid-template-columns: repeat(1, 1fr); }
-
-    /* Arch: 2 cols on mobile */
+    .problem-grid, .solution-grid, .market-grid, .impact-grid { grid-template-columns: repeat(1, 1fr); }
     .arch-grid { grid-template-columns: repeat(2, 1fr); }
-
-    /* Tech: 2 cols on mobile */
     .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-logo-tagline { display: none; }
+    .nav-logo-img-wrap { width: 42px; height: 42px; border-radius: 10px; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo" style="display:flex;align-items:center;gap:10px;">
-  <img src="images/logo.jpeg" alt="">
-  <span>Samudra Manthan</span>
-</div>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-img-wrap">
+      <img src="images/logo.jpeg" alt="Samudra Manthan Logo">
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Samudra Manthan</span>
+      <span class="nav-logo-tagline">Autonomous Water Intelligence</span>
+    </div>
+  </a>
 
   <ul class="nav-links">
     <li><a href="#problem">Problem</a></li>
@@ -476,67 +494,47 @@
 
 <div class="divider"></div>
 
-<!-- ---- TEAM ---- -->
 <section id="team">
   <div class="section-label">The Team</div>
   <h2 class="section-title">Meet the Builders</h2>
   <p class="section-desc">Six passionate engineers united by a mission - to build intelligent systems that protect India's water bodies for generations to come.</p>
   <div class="team-grid">
-
     <div class="team-card">
       <div class="team-avatar">PP</div>
       <div class="team-name">Pranav Patil</div>
       <div class="team-role">Team Lead</div>
-      <div class="team-email">
-        <a href="https://mail.google.com/mail/?view=cm&to=pranavpatil4546@gmail.com" target="_blank">pranavpatil4546@gmail.com</a>
-      </div>
+      <div class="team-email"><a href="https://mail.google.com/mail/?view=cm&to=pranavpatil4546@gmail.com" target="_blank">pranavpatil4546@gmail.com</a></div>
     </div>
-
     <div class="team-card">
       <div class="team-avatar">UH</div>
       <div class="team-name">Umesh Hakke</div>
       <div class="team-role">Embedded System</div>
-      <div class="team-email">
-        <a href="https://mail.google.com/mail/?view=cm&to=umeshhakke050@gmail.com" target="_blank">umeshhakke050@gmail.com</a>
-      </div>
+      <div class="team-email"><a href="https://mail.google.com/mail/?view=cm&to=umeshhakke050@gmail.com" target="_blank">umeshhakke050@gmail.com</a></div>
     </div>
-
     <div class="team-card">
       <div class="team-avatar">PK</div>
       <div class="team-name">Prajwal Kole</div>
       <div class="team-role">AI & Computer Vision</div>
-      <div class="team-email">
-        <a href="https://mail.google.com/mail/?view=cm&to=koleprajwal108@gmail.com" target="_blank">koleprajwal108@gmail.com</a>
-      </div>
+      <div class="team-email"><a href="https://mail.google.com/mail/?view=cm&to=koleprajwal108@gmail.com" target="_blank">koleprajwal108@gmail.com</a></div>
     </div>
-
     <div class="team-card">
       <div class="team-avatar">RP</div>
       <div class="team-name">Rajvardhan Patil</div>
       <div class="team-role">Designer</div>
-      <div class="team-email">
-        <a href="https://mail.google.com/mail/?view=cm&to=patilrajvardhan214@gmail.com" target="_blank">patilrajvardhan214@gmail.com</a>
-      </div>
+      <div class="team-email"><a href="https://mail.google.com/mail/?view=cm&to=patilrajvardhan214@gmail.com" target="_blank">patilrajvardhan214@gmail.com</a></div>
     </div>
-
     <div class="team-card">
       <div class="team-avatar">AM</div>
       <div class="team-name">Aditya More</div>
       <div class="team-role">Hardware</div>
-      <div class="team-email">
-        <a href="https://mail.google.com/mail/?view=cm&to=adityamore403@gmail.com" target="_blank">adityamore403@gmail.com</a>
-      </div>
+      <div class="team-email"><a href="https://mail.google.com/mail/?view=cm&to=adityamore403@gmail.com" target="_blank">adityamore403@gmail.com</a></div>
     </div>
-
     <div class="team-card">
       <div class="team-avatar">RD</div>
       <div class="team-name">Rushikesh Dhapse</div>
       <div class="team-role">Software & Dashboard</div>
-      <div class="team-email">
-        <a href="https://mail.google.com/mail/?view=cm&to=rushikeshdhapse81@gmail.com" target="_blank">rushikeshdhapse81@gmail.com</a>
-      </div>
+      <div class="team-email"><a href="https://mail.google.com/mail/?view=cm&to=rushikeshdhapse81@gmail.com" target="_blank">rushikeshdhapse81@gmail.com</a></div>
     </div>
-
   </div>
 </section>
 
@@ -575,17 +573,14 @@
 <script>
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
-
   hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('open');
     mobileMenu.classList.toggle('open');
   });
-
   function closeMenu() {
     hamburger.classList.remove('open');
     mobileMenu.classList.remove('open');
   }
-
   document.addEventListener('click', (e) => {
     if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
       closeMenu();
